@@ -1,0 +1,38 @@
+version: "1.0"
+
+metadata:
+  name: "crop-diagnosis-env"
+  description: >
+    Adaptive Diagnostic Agent RL environment. An AI agent diagnoses crop
+    disease and recommends treatment through targeted sequential questioning
+    under step constraints. Models cost-aware decision making under uncertainty.
+  author: "YourName"
+  version: "1.0.0"
+
+entry_point: "server.app:app"
+
+server:
+  port: 7860
+  protocol: "http"
+
+env_config:
+  max_steps: 10
+
+tasks:
+  - id: "easy_diagnosis"
+    name: "Easy Crop Diagnosis"
+    difficulty: "easy"
+    max_steps: 10
+    description: "3 diseases with fully distinct symptom profiles"
+
+  - id: "medium_diagnosis"
+    name: "Medium Crop Diagnosis"
+    difficulty: "medium"
+    max_steps: 8
+    description: "5 diseases with overlapping symptom profiles"
+
+  - id: "hard_diagnosis"
+    name: "Hard Crop Diagnosis"
+    difficulty: "hard"
+    max_steps: 6
+    description: "8 diseases with noisy data and missing symptoms"
